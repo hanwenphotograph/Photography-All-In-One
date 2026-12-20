@@ -1,0 +1,8 @@
+**/bin/
+**/obj/
+.vs/
+app/
+.photography/
+work/
+*.user
+.fgaesq.json

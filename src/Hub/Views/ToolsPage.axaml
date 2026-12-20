@@ -1,0 +1,38 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="Photography.Hub.Views.ToolsPage">
+  <Grid RowDefinitions="Auto,Auto,*" RowSpacing="16">
+    <Grid ColumnDefinitions="*,Auto">
+      <TextBlock Classes="title" Text="依赖管理"/>
+      <Button Grid.Column="1" Content="重新检测" Click="Refresh"/>
+    </Grid>
+    <TextBlock Grid.Row="1" Classes="muted" Text="选择各程序的 app 目录。更新子程序后可在这里重新检测，现有模型和运行环境会继续使用。" TextWrapping="Wrap"/>
+    <ScrollViewer Grid.Row="2">
+      <StackPanel Spacing="16">
+        <Border Classes="card">
+          <StackPanel Spacing="13">
+            <TextBlock Classes="section" Text="Camera-Media-Organizer"/>
+            <TextBlock Classes="muted" Text="扫描存储卡、分析日期和标题、移动与校验原文件"/>
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+              <TextBox x:Name="OrganizerPath" IsReadOnly="True" AutomationProperties.Name="归档工具路径"/>
+              <Button Grid.Column="1" x:Name="ChangeOrganizer" Content="更改目录" Click="Choose"/>
+            </Grid>
+            <TextBlock x:Name="OrganizerInfo" TextWrapping="Wrap"/>
+          </StackPanel>
+        </Border>
+        <Border Classes="card">
+          <StackPanel Spacing="13">
+            <TextBlock Classes="section" Text="FGAesQ"/>
+            <TextBlock Classes="muted" Text="独立评分、分析相似照片、打开联合复核工作区"/>
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+              <TextBox x:Name="RankerPath" IsReadOnly="True" AutomationProperties.Name="评分工具路径"/>
+              <Button Grid.Column="1" Content="更改目录" Click="Choose"/>
+            </Grid>
+            <TextBlock x:Name="RankerInfo" TextWrapping="Wrap"/>
+          </StackPanel>
+        </Border>
+        <Button Content="恢复自动查找" Click="AutoLocate" HorizontalAlignment="Left"/>
+        <TextBlock Classes="muted" TextWrapping="Wrap" Text="自动查找会先检查 .photography/dependencies 下的独立安装，再检查 Hub 同级的两个项目目录。"/>
+      </StackPanel>
+    </ScrollViewer>
+  </Grid>
+</UserControl>

@@ -1,0 +1,29 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:p="using:Photography.Hub.Pipeline" x:Class="Photography.Hub.Views.HistoryPage">
+  <Grid RowDefinitions="Auto,Auto,*" RowSpacing="17">
+    <TextBlock Classes="title" Text="任务记录"/>
+    <TextBlock Grid.Row="1" Classes="muted" Text="每个目录保留独立结果。选择继续评分时，可先调整评分参数，已完成的归档不会重跑。"/>
+    <Border Grid.Row="2" Classes="card">
+      <Grid>
+        <TextBlock x:Name="Empty" Classes="muted" Text="还没有归档或评分记录" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+        <ScrollViewer>
+          <ItemsControl x:Name="Items">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="p:FolderResult">
+                <Grid ColumnDefinitions="94,*,Auto" ColumnSpacing="15">
+                  <TextBlock Classes="muted" VerticalAlignment="Center" Text="{Binding Timestamp}"/>
+                  <ContentControl Grid.Column="1" ContentTemplate="{StaticResource ResultRow}" Content="{Binding}" HorizontalContentAlignment="Stretch"/>
+                  <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                    <Button Content="打开目录" Click="ShowFolder"/>
+                    <Button Content="继续评分" Click="Retry" IsVisible="{Binding Retry}"/>
+                    <Button Content="进入复核" Click="Review" IsVisible="{Binding Ready}"/>
+                  </StackPanel>
+                </Grid>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </ScrollViewer>
+      </Grid>
+    </Border>
+  </Grid>
+</UserControl>

@@ -1,0 +1,147 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="using:Photography.Hub.Views" x:Class="Photography.Hub.Views.FlowPage">
+  <Grid RowDefinitions="Auto,Auto,*,Auto" RowSpacing="18">
+    <Grid ColumnDefinitions="*,Auto">
+      <TextBlock Classes="title" Text="摄影管线"/>
+      <Button Grid.Column="1" x:Name="Existing" Click="ChooseExisting">
+        <StackPanel Orientation="Horizontal" Spacing="9"><PathIcon Data="{StaticResource Folder}"/><TextBlock Text="为已有目录评分"/></StackPanel>
+      </Button>
+    </Grid>
+    <Grid Grid.Row="1" ColumnDefinitions="Auto,*,Auto,*,Auto,*,Auto" ColumnSpacing="16" Margin="2,2,2,3">
+      <StackPanel Orientation="Horizontal" Spacing="9">
+        <Border Classes="step active" x:Name="Step1"><TextBlock Text="1"/></Border>
+        <TextBlock VerticalAlignment="Center" Text="分析素材"/>
+      </StackPanel>
+      <Border Grid.Column="1" Classes="rule"/>
+      <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="9">
+        <Border Classes="step" x:Name="Step2"><TextBlock Text="2"/></Border>
+        <TextBlock VerticalAlignment="Center" Text="确认归档"/>
+      </StackPanel>
+      <Border Grid.Column="3" Classes="rule"/>
+      <StackPanel Grid.Column="4" Orientation="Horizontal" Spacing="9">
+        <Border Classes="step" x:Name="Step3"><TextBlock Text="3"/></Border>
+        <TextBlock VerticalAlignment="Center" Text="照片评分"/>
+      </StackPanel>
+      <Border Grid.Column="5" Classes="rule"/>
+      <StackPanel Grid.Column="6" Orientation="Horizontal" Spacing="9">
+        <Border Classes="step" x:Name="Step4"><TextBlock Text="4"/></Border>
+        <TextBlock VerticalAlignment="Center" Text="筛选复核"/>
+      </StackPanel>
+    </Grid>
+    <Grid Grid.Row="2" ColumnDefinitions="350,*" ColumnSpacing="16">
+      <Border Classes="card">
+        <ScrollViewer HorizontalScrollBarVisibility="Disabled">
+          <StackPanel Spacing="16" x:Name="Options">
+            <StackPanel x:Name="ArchiveOptions" Spacing="12">
+              <TextBlock Classes="section" Text="素材与归档"/>
+              <StackPanel Spacing="6">
+                <TextBlock Classes="label" Text="素材来源"/>
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="7">
+                  <ComboBox x:Name="Source" IsEditable="True" IsTextSearchEnabled="False" MaxDropDownHeight="260"
+                            PlaceholderText="选择相机或输入目录" AutomationProperties.Name="素材来源"/>
+                  <Button Grid.Column="1" Click="PickSource" ToolTip.Tip="选择来源目录" Padding="10"><PathIcon Data="{StaticResource Folder}"/></Button>
+                </Grid>
+              </StackPanel>
+              <StackPanel Spacing="6">
+                <TextBlock Classes="label" Text="归档位置"/>
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="7">
+                  <TextBox x:Name="Destination" Watermark="选择归档目录" AutomationProperties.Name="归档位置"/>
+                  <Button Grid.Column="1" Click="PickDestination" ToolTip.Tip="选择归档目录" Padding="10"><PathIcon Data="{StaticResource Folder}"/></Button>
+                </Grid>
+              </StackPanel>
+              <StackPanel Spacing="6">
+                <TextBlock Classes="label" Text="目录命名"/>
+                <ComboBox x:Name="Naming" SelectedIndex="0">
+                  <ComboBoxItem Content="拍摄日期 + 本地 AI 标题"/>
+                  <ComboBoxItem Content="拍摄日期 + 手动标题"/>
+                </ComboBox>
+              </StackPanel>
+            </StackPanel>
+            <StackPanel x:Name="PathSummary" Spacing="12" IsVisible="False">
+              <TextBlock Classes="section" Text="素材与归档"/>
+              <TextBlock Classes="muted" Text="素材来源"/>
+              <TextBlock Text="{Binding #Source.Text}" TextWrapping="Wrap" MaxLines="3" Margin="0,-7,0,0" ToolTip.Tip="{Binding #Source.Text}"/>
+              <TextBlock Classes="muted" Text="归档位置"/>
+              <TextBlock Text="{Binding #Destination.Text}" TextWrapping="Wrap" MaxLines="3" Margin="0,-7,0,0" ToolTip.Tip="{Binding #Destination.Text}"/>
+              <TextBlock Classes="muted" Text="目录命名"/>
+              <TextBlock x:Name="NameSummary" Margin="0,-7,0,0"/>
+            </StackPanel>
+            <Border Classes="rule" x:Name="Rule"/>
+            <Grid ColumnDefinitions="*,Auto">
+              <TextBlock Classes="section" VerticalAlignment="Center" Text="FGAesQ 评分"/>
+              <ToggleSwitch Grid.Column="1" x:Name="Score" OnContent="" OffContent="" MinWidth="0" IsChecked="True"
+                            AutomationProperties.Name="归档后自动评分"/>
+            </Grid>
+            <Grid x:Name="ScoreOptions" ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="12" RowSpacing="6"
+                  Margin="0,-7,0,0">
+              <TextBlock Classes="label" Text="推理设备"/>
+              <TextBlock Classes="label" Grid.Column="1" Text="每张评分次数"/>
+              <ComboBox Grid.Row="1" x:Name="Device" SelectedIndex="0">
+                <ComboBoxItem Content="自动"/><ComboBoxItem Content="GPU"/><ComboBoxItem Content="CPU"/>
+              </ComboBox>
+              <NumericUpDown x:Name="Passes" Grid.Row="1" Grid.Column="1" Minimum="1" Maximum="10" Value="3"
+                             Increment="1" FormatString="0" ClipValueToMinMax="True"/>
+            </Grid>
+            <TextBlock x:Name="ScoreSummary" TextWrapping="Wrap" IsVisible="False"/>
+            <TextBlock Classes="muted" TextWrapping="Wrap" x:Name="ScoreHint"
+                       Text="每个归档目录独立评分，包含目录内已有照片。仅视频或 RAW 的批次跳过评分。"/>
+          </StackPanel>
+        </ScrollViewer>
+      </Border>
+      <Border Grid.Column="1" Classes="card">
+        <Grid RowDefinitions="Auto,Auto,*,Auto">
+          <Grid ColumnDefinitions="*,Auto">
+            <TextBlock x:Name="ListTitle" Classes="section" Text="归档预览"/>
+            <TextBlock x:Name="Summary" Grid.Column="1" Classes="muted" VerticalAlignment="Center"/>
+          </Grid>
+          <Border Classes="rule" Grid.Row="1" Margin="0,17,0,0"/>
+          <StackPanel Grid.Row="2" x:Name="Empty" HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="9">
+            <Border Background="#EEF2FF" Width="70" Height="70" CornerRadius="21" HorizontalAlignment="Center" Margin="0,0,0,8">
+              <PathIcon Foreground="#4864CE" Width="33" Height="33"
+                        Data="M3,2 H21 Q23,2 23,4 V20 Q23,22 21,22 H3 Q1,22 1,20 V4 Q1,2 3,2 Z M3,4 V20 H21 V4 Z M5,18 L10,11 L13.5,15 L16,12 L20,18 Z M15,8 A2,2 0 1 0 19,8 A2,2 0 1 0 15,8"/>
+            </Border>
+            <TextBlock Text="等待分析素材" x:Name="EmptyLabel" FontSize="17" FontWeight="SemiBold" HorizontalAlignment="Center"/>
+            <TextBlock Text="分析后可按拍摄日期复核和修改目录标题" Classes="muted"/>
+          </StackPanel>
+          <ScrollViewer Grid.Row="2">
+            <StackPanel>
+              <ItemsControl x:Name="Rows">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate x:DataType="ui:ReviewRow">
+                    <Border BorderBrush="{StaticResource Line}" BorderThickness="0,0,0,1" Padding="0,14">
+                      <StackPanel Spacing="8">
+                        <Grid ColumnDefinitions="Auto,*">
+                          <TextBlock FontWeight="SemiBold" Text="{Binding Date}"/>
+                          <TextBlock Grid.Column="1" Classes="muted" Text="{Binding Count}" HorizontalAlignment="Right"/>
+                        </Grid>
+                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="6">
+                          <TextBlock Text="{Binding Prefix}" VerticalAlignment="Center" Foreground="{StaticResource Quiet}"/>
+                          <TextBox Grid.Column="1" Text="{Binding Title, Mode=TwoWay}" MaxLength="111" Watermark="输入目录标题" AutomationProperties.Name="目录标题"/>
+                        </Grid>
+                        <TextBlock Text="{Binding Note}" IsVisible="{Binding HasNote}" FontSize="12" Foreground="#995617" TextWrapping="Wrap"/>
+                      </StackPanel>
+                    </Border>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+              <ItemsControl x:Name="Results" ItemTemplate="{StaticResource ResultRow}"/>
+            </StackPanel>
+          </ScrollViewer>
+          <TextBlock Grid.Row="3" Classes="muted" TextWrapping="Wrap" Margin="0,12,0,0" x:Name="Safety"
+                     Text="确认后移动原件，目标文件校验通过后才移除源文件。"/>
+        </Grid>
+      </Border>
+    </Grid>
+    <Border Grid.Row="3" Classes="card" Padding="20,16">
+      <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="12">
+        <StackPanel VerticalAlignment="Center" Spacing="5">
+          <TextBlock x:Name="Status" Text="准备就绪" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+          <TextBlock x:Name="Detail" Classes="muted" Text="确认素材来源和归档位置后开始分析" TextTrimming="CharacterEllipsis" ToolTip.Tip="{Binding #Detail.Text}"/>
+          <ProgressBar x:Name="Progress" IsVisible="False" Height="5" Margin="0,4,12,0" Foreground="{StaticResource Blue}"/>
+        </StackPanel>
+        <Button Grid.Column="1" x:Name="Secondary" IsVisible="False" Content="取消" Click="Back" VerticalAlignment="Center"/>
+        <Button Grid.Column="2" x:Name="Primary" Classes="primary" Content="分析素材" Click="Advance" VerticalAlignment="Center"/>
+      </Grid>
+    </Border>
+  </Grid>
+</UserControl>

@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <AssemblyName>Photography-All-In-One</AssemblyName>
+    <RootNamespace>Photography.Hub</RootNamespace>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+    <PublishDir>$(RepositoryRoot)app/</PublishDir>
+    <PublishSelfContained>true</PublishSelfContained>
+    <ApplicationIcon>Assets/Hub.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Photography.Checks" />
+    <AvaloniaResource Include="Assets/Hub.ico;Assets/Hub.png" />
+    <PackageReference Include="Avalonia.Desktop" Version="11.3.12" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="11.3.12" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,15 @@
+<Project>
+  <Target Name="ArchivePublication" AfterTargets="Publish" Condition="'$(IsPublishable)' != 'false'">
+    <PropertyGroup>
+      <_Platform>win</_Platform>
+      <_Platform Condition="$(RuntimeIdentifier.StartsWith('osx'))">mac</_Platform>
+      <_Platform Condition="$(RuntimeIdentifier.StartsWith('linux'))">linux</_Platform>
+      <_Type>framework-dependent</_Type>
+      <_Type Condition="'$(SelfContained)' == 'true'">portable</_Type>
+      <_Stamp>$([System.DateTime]::Now.ToString('yyMMdd-HHmmss'))</_Stamp>
+      <_Archives>$(RepositoryRoot)bin/Release-Archives</_Archives>
+    </PropertyGroup>
+    <MakeDir Directories="$(_Archives)" />
+    <ZipDirectory SourceDirectory="$(PublishDir)" DestinationFile="$(_Archives)/$(AssemblyName)-$(_Platform)-$(_Type)-$(_Stamp).zip" />
+  </Target>
+</Project>

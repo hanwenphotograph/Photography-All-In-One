@@ -1,0 +1,116 @@
+<Application xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:p="using:Photography.Hub.Pipeline" x:Class="Photography.Hub.App" RequestedThemeVariant="Light">
+  <Application.Resources>
+    <DataTemplate x:Key="ResultRow" x:DataType="p:FolderResult">
+      <Border Padding="0,14" BorderBrush="#E0E5EC" BorderThickness="0,0,0,1">
+        <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto" ColumnSpacing="8" RowSpacing="5">
+          <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis" FontWeight="SemiBold"/>
+          <TextBlock Grid.Column="1" Text="{Binding StatusText}" Foreground="#2659C8" Classes.error="{Binding Failed}"/>
+          <TextBlock Grid.Row="1" Grid.ColumnSpan="2" Classes="muted" Text="{Binding Summary}" TextWrapping="Wrap" MaxLines="5"
+                     ToolTip.Tip="{Binding Summary}" Classes.error="{Binding Failed}"/>
+          <TextBlock Grid.Row="2" Grid.ColumnSpan="2" Classes="muted" Text="{Binding Folder}" TextTrimming="CharacterEllipsis" ToolTip.Tip="{Binding Folder}"/>
+        </Grid>
+      </Border>
+    </DataTemplate>
+    <SolidColorBrush x:Key="Blue">#3657D9</SolidColorBrush>
+    <SolidColorBrush x:Key="Quiet">#627087</SolidColorBrush>
+    <SolidColorBrush x:Key="Line">#E0E5EC</SolidColorBrush>
+    <SolidColorBrush x:Key="Ink">#18243A</SolidColorBrush>
+    <StreamGeometry x:Key="Folder">M2,5 L10,5 L12,7 L22,7 L22,20 L2,20 Z M4,7 L4,18 L20,18 L20,9 L11,9 L9,7 Z</StreamGeometry>
+    <StreamGeometry x:Key="Arrow">M5,5 L19,5 L19,19 L16.5,19 L16.5,9.3 L6.3,19.5 L4.5,17.7 L14.7,7.5 L5,7.5 Z</StreamGeometry>
+  </Application.Resources>
+  <Application.Styles>
+    <FluentTheme>
+      <FluentTheme.Palettes>
+        <ColorPaletteResources x:Key="Light" Accent="#3657D9" />
+      </FluentTheme.Palettes>
+    </FluentTheme>
+    <Style Selector="Window">
+      <Setter Property="FontFamily" Value="Segoe UI, Microsoft YaHei UI, sans-serif" />
+      <Setter Property="FontSize" Value="14"/>
+      <Setter Property="Foreground" Value="{StaticResource Ink}"/>
+      <Setter Property="Background" Value="#F4F6FA"/>
+    </Style>
+    <Style Selector="TextBlock.title">
+      <Setter Property="FontSize" Value="26"/><Setter Property="FontWeight" Value="SemiBold"/>
+    </Style>
+    <Style Selector="TextBlock.section">
+      <Setter Property="FontSize" Value="17"/><Setter Property="FontWeight" Value="SemiBold"/>
+    </Style>
+    <Style Selector="TextBlock.muted">
+      <Setter Property="Foreground" Value="{StaticResource Quiet}"/><Setter Property="FontSize" Value="13"/>
+    </Style>
+    <Style Selector="TextBlock.error">
+      <Setter Property="Foreground" Value="#B54329"/>
+    </Style>
+    <Style Selector="TextBlock.label">
+      <Setter Property="FontWeight" Value="Medium"/><Setter Property="FontSize" Value="13"/>
+    </Style>
+    <Style Selector="Border.card">
+      <Setter Property="Background" Value="White"/><Setter Property="CornerRadius" Value="12"/>
+      <Setter Property="Padding" Value="20"/><Setter Property="BorderBrush" Value="{StaticResource Line}"/>
+      <Setter Property="BorderThickness" Value="1"/>
+    </Style>
+    <Style Selector="Border.rule">
+      <Setter Property="Height" Value="1"/><Setter Property="Background" Value="{StaticResource Line}"/>
+    </Style>
+    <Style Selector="TextBox, ComboBox, NumericUpDown">
+      <Setter Property="Background" Value="#FAFBFD"/><Setter Property="BorderBrush" Value="#CDD6E4"/>
+      <Setter Property="CornerRadius" Value="6"/><Setter Property="MinHeight" Value="36"/>
+      <Setter Property="HorizontalAlignment" Value="Stretch"/>
+    </Style>
+    <Style Selector="Button">
+      <Setter Property="Background" Value="White"/><Setter Property="BorderBrush" Value="#D7DEEA"/>
+      <Setter Property="CornerRadius" Value="7"/><Setter Property="MinHeight" Value="36"/>
+      <Setter Property="Padding" Value="13,7"/><Setter Property="HorizontalContentAlignment" Value="Center"/>
+      <Setter Property="Foreground" Value="{StaticResource Ink}"/>
+    </Style>
+    <Style Selector="Button.primary">
+      <Setter Property="Background" Value="{StaticResource Blue}"/><Setter Property="Foreground" Value="White"/>
+      <Setter Property="BorderThickness" Value="0"/><Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="Padding" Value="24,10"/><Setter Property="MinWidth" Value="132"/>
+    </Style>
+    <Style Selector="Button.primary:pointerover /template/ ContentPresenter#PART_ContentPresenter, Button.primary:pressed /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="#2344C2"/><Setter Property="Foreground" Value="White"/>
+    </Style>
+    <Style Selector="Button.nav">
+      <Setter Property="HorizontalAlignment" Value="Stretch"/><Setter Property="HorizontalContentAlignment" Value="Left"/>
+      <Setter Property="Foreground" Value="#B7C4D8"/><Setter Property="BorderThickness" Value="0"/>
+      <Setter Property="Background" Value="Transparent"/><Setter Property="Padding" Value="14,12"/>
+    </Style>
+    <Style Selector="Button.nav.active">
+      <Setter Property="Background" Value="#314771"/><Setter Property="Foreground" Value="White"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+    </Style>
+    <Style Selector="Button.nav PathIcon">
+      <Setter Property="Foreground" Value="#BCD0F0"/>
+    </Style>
+    <Style Selector="Button.nav.active PathIcon">
+      <Setter Property="Foreground" Value="White"/>
+    </Style>
+    <Style Selector="Button.nav:disabled /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="Transparent"/><Setter Property="Foreground" Value="#8DA1C0"/>
+    </Style>
+    <Style Selector="Button.nav:disabled PathIcon">
+      <Setter Property="Foreground" Value="#869ABC"/>
+    </Style>
+    <Style Selector="Button.nav:pointerover /template/ ContentPresenter#PART_ContentPresenter, Button.nav:pressed /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="#273957"/><Setter Property="Foreground" Value="White"/>
+    </Style>
+    <Style Selector="Border.step">
+      <Setter Property="Background" Value="#E3E8F1"/><Setter Property="CornerRadius" Value="15"/>
+      <Setter Property="Width" Value="28"/><Setter Property="Height" Value="28"/>
+      <Setter Property="TextElement.Foreground" Value="#67748A"/>
+    </Style>
+    <Style Selector="Border.step.active">
+      <Setter Property="Background" Value="{StaticResource Blue}"/><Setter Property="TextElement.Foreground" Value="White"/>
+    </Style>
+    <Style Selector="Border.step > TextBlock">
+      <Setter Property="FontSize" Value="13"/><Setter Property="HorizontalAlignment" Value="Center"/>
+      <Setter Property="VerticalAlignment" Value="Center"/><Setter Property="FontWeight" Value="SemiBold"/>
+    </Style>
+    <Style Selector="PathIcon">
+      <Setter Property="Width" Value="17"/><Setter Property="Height" Value="17"/>
+    </Style>
+  </Application.Styles>
+</Application>
